@@ -1,5 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
+import { AnthropicClient } from './AnthropicClient'
+import { OpenAIClient } from './OpenAIClient'
 import { InvokeError, InvokeErrorTypes, LLM } from './index'
 import type { LLMClient } from './types'
 
@@ -16,6 +18,22 @@ function abortError(): Error {
 	err.name = 'AbortError'
 	return err
 }
+
+describe('LLM provider selection', () => {
+	it('defaults to OpenAIClient when provider is not set', () => {
+		const llm = new LLM({ baseURL: 'http://test.local/v1', model: 'gpt-5' })
+		expect(llm.client).toBeInstanceOf(OpenAIClient)
+	})
+
+	it('uses AnthropicClient when provider is "anthropic"', () => {
+		const llm = new LLM({
+			baseURL: 'http://test.local/v1',
+			model: 'claude-sonnet-5',
+			provider: 'anthropic',
+		})
+		expect(llm.client).toBeInstanceOf(AnthropicClient)
+	})
+})
 
 describe('LLM.invoke retry behavior', () => {
 	let llm: LLM

@@ -93,6 +93,19 @@ export interface LLMConfig {
 	apiKey?: string
 
 	/**
+	 * Which wire protocol to speak to `baseURL`.
+	 *
+	 * - `'openai'` (default) - OpenAI Chat Completions format (`/chat/completions`).
+	 *   Also works for any OpenAI-compatible gateway (OpenRouter, Azure OpenAI,
+	 *   Ollama, LM Studio, Bailian, etc.), including Claude/Gemini models when
+	 *   served through such a gateway.
+	 * - `'anthropic'` - Anthropic's native Messages API (`/messages`), for
+	 *   talking to `https://api.anthropic.com/v1` (or a compatible proxy)
+	 *   directly, without an OpenAI-compatible translation layer.
+	 */
+	provider?: 'openai' | 'anthropic'
+
+	/**
 	 * @deprecated No longer a standard parameter; many models reject it outright.
 	 * Use `transformRequestBody` to set it only for models you've verified.
 	 */

@@ -1,3 +1,4 @@
+import { AnthropicClient } from './AnthropicClient'
 import { OpenAIClient } from './OpenAIClient'
 import { InvokeError, InvokeErrorTypes } from './errors'
 import type {
@@ -24,8 +25,10 @@ export class LLM extends EventTarget {
 		super()
 		this.config = parseLLMConfig(config)
 
-		// Default to OpenAI client
-		this.client = new OpenAIClient(this.config)
+		this.client =
+			this.config.provider === 'anthropic'
+				? new AnthropicClient(this.config)
+				: new OpenAIClient(this.config)
 	}
 
 	/**
@@ -100,6 +103,7 @@ export function parseLLMConfig(config: LLMConfig): ResolvedLLMConfig {
 		baseURL: config.baseURL,
 		model: config.model,
 		apiKey: config.apiKey || '',
+		provider: config.provider ?? 'openai',
 		temperature: config.temperature,
 		maxRetries: config.maxRetries ?? 2,
 		transformRequestBody: config.transformRequestBody ?? ((requestBody) => requestBody),

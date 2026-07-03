@@ -154,6 +154,43 @@ const pageAgent = new PageAgent({
 			</section>
 
 			<section className="mb-10">
+				<Heading id="native-anthropic">
+					{isZh ? '原生 Anthropic API' : 'Native Anthropic API'}
+				</Heading>
+				<p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
+					{isZh ? (
+						<>
+							默认情况下 PageAgent 通过 OpenAI 兼容协议访问模型，Claude 也可以通过 OpenAI
+							兼容网关（如 OpenRouter）接入。如果你想直接连接 Anthropic 的原生 Messages API（
+							<code>api.anthropic.com</code>），无需任何转换层，设置{' '}
+							<code>provider: 'anthropic'</code>：
+						</>
+					) : (
+						<>
+							By default PageAgent speaks the OpenAI-compatible wire protocol, and Claude models
+							work fine through an OpenAI-compatible gateway (e.g. OpenRouter). If you'd rather talk
+							to Anthropic's native Messages API (<code>api.anthropic.com</code>) directly, with no
+							translation layer in between, set <code>provider: 'anthropic'</code>:
+						</>
+					)}
+				</p>
+				<CodeEditor
+					code={`const pageAgent = new PageAgent({
+  provider: 'anthropic',
+  baseURL: 'https://api.anthropic.com/v1',
+  apiKey: 'your-api-key',
+  model: 'claude-sonnet-5'
+});
+`}
+				/>
+				<p className="text-sm text-gray-600 dark:text-gray-400 mt-4">
+					{isZh
+						? '两种协议共用同一套 transformRequestBody / customFetch / disableNamedToolChoice 配置项，因此代理、鉴权、请求体调整方式不变。'
+						: 'Both protocols share the same transformRequestBody / customFetch / disableNamedToolChoice options, so proxying, auth, and request-body tweaks work the same way regardless of provider.'}
+				</p>
+			</section>
+
+			<section className="mb-10">
 				<Heading id="free-testing-api">{isZh ? '免费测试接口' : 'Free Testing API'}</Heading>
 				<p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
 					{isZh
